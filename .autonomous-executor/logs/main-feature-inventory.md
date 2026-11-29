@@ -2,7 +2,7 @@
 
 审计日期：2026-08-28（Asia/Shanghai）
 基线：upstream/main@06d55c2（Implement get-face codex and altar experience）
-审计工作区：/Users/river/.codex/worktrees/2393/guizhou-hackathon
+审计工作区：隔离工作树
 
 ## 0. 结论
 

@@ -23,3 +23,7 @@ CLAUDE.md
 
 /reference-materials/
 /dream-card/
+
+/.run/
+/output/
+/scripts/lan-serve.sh

@@ -1,8 +1,8 @@
 # Dream Card Delta 审计
 
 审计时间：2026-08-28（Asia/Shanghai）  
-当前迁移工作区：`feat/next-unified-app@d7eea92`（`/Users/river/.codex/worktrees/2393/guizhou-hackathon`）  
-参考交付分支：`fix/dream-card-delivery@571dfc6`（`/Users/river/Dev/guizhou-hackathon`）  
+当前迁移工作区：`feat/next-unified-app@d7eea92`（隔离工作树）\
+参考交付分支：`fix/dream-card-delivery@571dfc6`（原始工作目录）\
 参考分支相对共同基线 `06d55c2` 只有 `b929df6`、`571dfc6` 两个提交。本文只做只读审计；未修改运行时代码，未执行 checkout/reset/stash/merge 等 Git 状态操作。
 
 ## 结论

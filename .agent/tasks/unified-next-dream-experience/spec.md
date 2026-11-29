@@ -28,7 +28,7 @@ Task ID: `unified-next-dream-experience`
 - WebGL 组件必须完整清理 renderer、RAF、GSAP timeline、纹理/材质/几何和全局监听。
 - 依赖版本写入单一 lockfile；不提交 `node_modules`、`.next`、coverage、dist 或 tmp。
 - 研究素材的文化准确性和授权状态未在本任务内重新验证，必须留在非 public 区域。
-- 用户在原始工作目录 `/Users/river/Dev/guizhou-hackathon` 并行开发；五阶段和自身门禁完成后必须执行只读并行差异整合门禁。不得修改、覆盖、checkout、reset、stash 或清理原始目录；只在本隔离 worktree 吸收可确定变化。
+- 用户在原始工作目录 并行开发；五阶段和自身门禁完成后必须执行只读并行差异整合门禁。不得修改、覆盖、checkout、reset、stash 或清理原始目录；只在本隔离 worktree 吸收可确定变化。
 
 ## 交付物
 

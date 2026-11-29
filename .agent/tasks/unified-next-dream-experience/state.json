@@ -52,7 +52,7 @@
   "retry_count": 1,
   "blockers": [],
   "parallel_integration_gate": {
-    "source_workspace": "/Users/river/Dev/guizhou-hackathon",
+    "source_workspace": "original-checkout",
     "source_branch": "feat/dream-card-player",
     "source_head": "61d7d639c25d9293f9189227a0fc1619f6463f27",
     "status": "completed-read-only",

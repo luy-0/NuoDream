@@ -12,5 +12,10 @@ next-env.d.ts
 coverage/
 *.tsbuildinfo
 tmp/
+.run/
 .vercel
 .env*
+
+# 本地演示产物和辅助脚本
+/output/
+/scripts/lan-serve.sh

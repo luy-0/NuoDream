@@ -17,11 +17,11 @@
 
 ## 现状证据
 
-- Next 当前 GetFaceRitual 位于 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-ritual.tsx`]，第 31–207 行负责相机、阶段状态、4 面具选择和 Pointer 拖拽，第 209–258 行只渲染简单 altar、输入、portrait、mask、story、submitting。
-- Next 当前样式 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-ritual.css`] 第 1–37 行是简单的暗色背景、4 列/移动端 2 列面具和 drop zone，没有上游的 ambient masks、fog、beams、scene mask front/back 或 orbital layout。
-- Next 当前 Codex [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex-experience.tsx`] 第 33–54 行会为 collected 卡渲染原始面具 front，第 57–110 行把详情作为条件挂载的 modal，第 112–158 行使用全宽卡墙；样式 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex.css`] 第 12 行默认 6 列、第 28 行起为 overlay detail。
-- Next 数据 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/domain/get-face/data.ts`] 第 85–123 行已具有上游相同的 4 masks、roles、`codex.storageKey = "nuo.codex.v2"`、4 mask + 8 reserved slots、relief 和 altar 配置。
-- Next 结果 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-result.tsx`] 第 52–90 行已稳定解析角色/变体并过滤 transient 字段，第 154–173 行请求签解并在“确认此面，入傩谱”时写入 Codex；这条结果路由与旧单页 outro 不同，应保留。
+- Next 当前 GetFaceRitual 位于 [`src/features/get-face/get-face-ritual.tsx`]，第 31–207 行负责相机、阶段状态、4 面具选择和 Pointer 拖拽，第 209–258 行只渲染简单 altar、输入、portrait、mask、story、submitting。
+- Next 当前样式 [`src/features/get-face/get-face-ritual.css`] 第 1–37 行是简单的暗色背景、4 列/移动端 2 列面具和 drop zone，没有上游的 ambient masks、fog、beams、scene mask front/back 或 orbital layout。
+- Next 当前 Codex [`src/features/codex/codex-experience.tsx`] 第 33–54 行会为 collected 卡渲染原始面具 front，第 57–110 行把详情作为条件挂载的 modal，第 112–158 行使用全宽卡墙；样式 [`src/features/codex/codex.css`] 第 12 行默认 6 列、第 28 行起为 overlay detail。
+- Next 数据 [`src/domain/get-face/data.ts`] 第 85–123 行已具有上游相同的 4 masks、roles、`codex.storageKey = "nuo.codex.v2"`、4 mask + 8 reserved slots、relief 和 altar 配置。
+- Next 结果 [`src/features/get-face/get-face-result.tsx`] 第 52–90 行已稳定解析角色/变体并过滤 transient 字段，第 154–173 行请求签解并在“确认此面，入傩谱”时写入 Codex；这条结果路由与旧单页 outro 不同，应保留。
 - 当前 Next worktree 基线验证：`npm test -- --run`：15 files / 38 tests passed；`npm run typecheck` passed；`npm run lint` passed。该验证不证明新演出已实现，只证明现有基线没有回归。
 
 ## 逐项迁移矩阵
@@ -50,24 +50,24 @@
 
 ### 1. 坛前演出
 
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-ritual.tsx:31-207`]：保留 name/wish/portrait/session/API 流程；将当前 mask drag 逻辑替换为场景节点 refs、演出阶段和 timeline 生命周期。`continueFromPortrait` 仍用 `resolveVisual(getFaceData, state.wish)`，但自动启动择面；timeline 完成后再触发 `maskSnapped`。camera cleanup、session storage 和 `/api/dream/match` 不动。
-- 建议新增 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/altar-scene.ts`]：放 `ALTAR_MASK_INDICES`、`AltarScenePhase`、`altarOrbitPosition(slot, phase, viewport)` 和 timeline 可测试的关键时点/动作描述；GSAP DOM 操作仍由 client component 执行。若实现者选择不新建文件，以上责任必须清晰收敛在 `get-face-ritual.tsx`，不能散落到 domain。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-ritual.css:1-37`]：加入父提交保留的 ritual atmosphere、5 个 ambient mask、fog/beams、front/back scene mask 的暗场裁切与移动端规则。React 资产路径必须来自 `mask.asset`，不要写 `assets/masks/...`。
-- 仅在需要复用背景时读取 [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/public/dream-assets/altar/dragon-altar-style.png`]；该资产已存在，不新增旧 `assets/` 目录。
+- [`src/features/get-face/get-face-ritual.tsx:31-207`]：保留 name/wish/portrait/session/API 流程；将当前 mask drag 逻辑替换为场景节点 refs、演出阶段和 timeline 生命周期。`continueFromPortrait` 仍用 `resolveVisual(getFaceData, state.wish)`，但自动启动择面；timeline 完成后再触发 `maskSnapped`。camera cleanup、session storage 和 `/api/dream/match` 不动。
+- 建议新增 [`src/features/get-face/altar-scene.ts`]：放 `ALTAR_MASK_INDICES`、`AltarScenePhase`、`altarOrbitPosition(slot, phase, viewport)` 和 timeline 可测试的关键时点/动作描述；GSAP DOM 操作仍由 client component 执行。若实现者选择不新建文件，以上责任必须清晰收敛在 `get-face-ritual.tsx`，不能散落到 domain。
+- [`src/features/get-face/get-face-ritual.css:1-37`]：加入父提交保留的 ritual atmosphere、5 个 ambient mask、fog/beams、front/back scene mask 的暗场裁切与移动端规则。React 资产路径必须来自 `mask.asset`，不要写 `assets/masks/...`。
+- 仅在需要复用背景时读取 [`public/dream-assets/altar/dragon-altar-style.png`]；该资产已存在，不新增旧 `assets/` 目录。
 
 ### 2. 傩面图鉴
 
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex-experience.tsx:33-54`]：卡片改成最终上游的 back-only 语义，仍使用真实 `<button>`、disabled locked、Enter/Space 与 aria label；不要退回上游 `div role="button"`。计数来自 `data.codex.slots.length`。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex-experience.tsx:57-110`]：重构 `CodexDetail` 为 `slot: CodexSlotView | null` 的常驻右侧显形台。null 时仅显示 empty state；有 slot 时保留 relief loading/ready/fallback、sources、omen、asset notice 和 reset。打开/关闭动画使用该组件的 viewer/copy refs，不能用全局 class/query selector。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex-experience.tsx:112-158`]：保留 collection/storage/clear/Escape/focus-return，但把 `activeSlot` 扩展为 presentation state；打开卡片时记录 source rect，关闭时 kill timeline、隐藏 viewer、恢复 empty state 和焦点。结果页传入的 collection 仍是唯一持久化入口。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex-model.ts:15-41`]：数据模型基本不改。可新增 presentation-only label/state helper，但不把 reserved 槽位写入 collection，也不改变 `collectedCount` 的“只数 entry”约束。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/codex.css:1-59`]：将桌面布局改为左侧 42vw、3 列×4 行、右侧 detail；补齐 900/700 breakpoint、empty state、selected/opening/revealed、viewer column 和 copy fade。保留现有 CSS 的 `prefers-reduced-motion`，并扩展到新 timeline/scene，不得让降 motion 仍播放长演出。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/codex/mask-relief-viewer.ts:1-...`]：不改算法；只确认新常驻 detail 在 slot 切换、关闭和 unmount 时调用 dispose，fallback 仍显示原始视觉母体。
+- [`src/features/codex/codex-experience.tsx:33-54`]：卡片改成最终上游的 back-only 语义，仍使用真实 `<button>`、disabled locked、Enter/Space 与 aria label；不要退回上游 `div role="button"`。计数来自 `data.codex.slots.length`。
+- [`src/features/codex/codex-experience.tsx:57-110`]：重构 `CodexDetail` 为 `slot: CodexSlotView | null` 的常驻右侧显形台。null 时仅显示 empty state；有 slot 时保留 relief loading/ready/fallback、sources、omen、asset notice 和 reset。打开/关闭动画使用该组件的 viewer/copy refs，不能用全局 class/query selector。
+- [`src/features/codex/codex-experience.tsx:112-158`]：保留 collection/storage/clear/Escape/focus-return，但把 `activeSlot` 扩展为 presentation state；打开卡片时记录 source rect，关闭时 kill timeline、隐藏 viewer、恢复 empty state 和焦点。结果页传入的 collection 仍是唯一持久化入口。
+- [`src/features/codex/codex-model.ts:15-41`]：数据模型基本不改。可新增 presentation-only label/state helper，但不把 reserved 槽位写入 collection，也不改变 `collectedCount` 的“只数 entry”约束。
+- [`src/features/codex/codex.css:1-59`]：将桌面布局改为左侧 42vw、3 列×4 行、右侧 detail；补齐 900/700 breakpoint、empty state、selected/opening/revealed、viewer column 和 copy fade。保留现有 CSS 的 `prefers-reduced-motion`，并扩展到新 timeline/scene，不得让降 motion 仍播放长演出。
+- [`src/features/codex/mask-relief-viewer.ts:1-...`]：不改算法；只确认新常驻 detail 在 slot 切换、关闭和 unmount 时调用 dispose，fallback 仍显示原始视觉母体。
 
 ### 3. 结果页与不迁移项
 
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/get-face/get-face-result.tsx:52-200`]：不重做 result model、omen 请求或存储白名单。仅需保证确认按钮进入新 Codex 后，已收录条目能在常驻图鉴中出现；若为无 storage 环境，现有错误提示/不可确认语义保留。
-- [`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/features/dream-result/dream-result.tsx:14-40`]、[`/Users/river/.codex/worktrees/2393/guizhou-hackathon/src/app/dream/[cardId]/page.tsx:1-14`]：不迁移旧 `#outro`、`finishStory`、`location.reload()` 和旧单页导航。Next 的路由和显式“确认此面，入傩谱”是当前架构边界。
+- [`src/features/get-face/get-face-result.tsx:52-200`]：不重做 result model、omen 请求或存储白名单。仅需保证确认按钮进入新 Codex 后，已收录条目能在常驻图鉴中出现；若为无 storage 环境，现有错误提示/不可确认语义保留。
+- [`src/features/dream-result/dream-result.tsx:14-40`]、[`src/app/dream/[cardId]/page.tsx:1-14`]：不迁移旧 `#outro`、`finishStory`、`location.reload()` 和旧单页导航。Next 的路由和显式“确认此面，入傩谱”是当前架构边界。
 - 不复制上游 `index.html`、`src/app.js`、`src/styles.css`、`src/get-face-data.js`、`src/codex-collection.js`、`src/mask-relief-viewer.js`；它们只作为行为证据。
 
 ## 验收标准

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nuo-dream.vercel.app">在线体验</a> ·
+  <a href="https://nuo-dream.withsea.site">在线体验</a> ·
   <a href="#本地运行">本地运行</a> ·
   <a href="#为什么是先民的困境">创作缘起</a> ·
   <a href="#文化与创作边界">文化边界</a>
@@ -90,7 +90,7 @@
 
 ## 在线体验
 
-访问 **[nuo-dream.vercel.app](https://nuo-dream.vercel.app)**，从山门开始一场完整幻梦。
+访问 **[nuo-dream.withsea.site](https://nuo-dream.withsea.site)**，从山门开始一场完整幻梦。
 
 ## 本地运行
 

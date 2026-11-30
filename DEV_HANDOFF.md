@@ -29,4 +29,4 @@
 
 开场最多 8 至 12 个主要 DOM 节点，粒子数量不超过 30，避免在 pointermove 中同时更新大量元素；动画优先使用 transform 与 opacity，视频失败时必须直接进入龙坛过门。
 
-唯一完整验证命令见 [README.md](README.md) 的“唯一验证流程”，顺序为 lint、typecheck、Vitest、内容校验、standalone build、audit 与 diff check。构建配置由 `next.config.ts` 的 `output: "standalone"` 负责，CI 以 `.github/workflows/ci.yml` 为准。
+完整验证命令见 [README.md](README.md) 的“开发验证”，CI 以 `.github/workflows/ci.yml` 为准。常规构建继续使用 Next.js 默认输出。VPS 镜像通过 `NUO_DREAM_STANDALONE=1` 生成 standalone 运行产物，见 [VPS 部署](docs/04_协作交接/vps-deployment.md)。
